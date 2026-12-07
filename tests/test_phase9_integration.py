@@ -54,9 +54,19 @@ def test_unknown_mode_is_rejected():
         run_integrated(_root(), "robust", rounds=1, device_name=DEVICE)
 
 
+def test_full_core_only_accepts_approved_dp_sigma():
+    with pytest.raises(IntegrationError, match="approved values"):
+        run_integrated(
+            _root(),
+            "federated_he_dp",
+            rounds=1,
+            dp_sigma=0.25,
+        )
+
+
 def test_all_declared_modes_are_exposed():
     assert set(INTEGRATION_MODES) == {
-        "centralized", "local_only", "federated", "federated_he"
+        "centralized", "local_only", "federated", "federated_he", "federated_he_dp"
     }
 
 
@@ -80,6 +90,9 @@ def test_it3_federated_short_run(federated_run):
     assert federated_run.test_metrics is not None
     assert len(federated_run.validation_history) == ROUNDS
     assert 0.0 <= federated_run.test_metrics["macro_f1"] <= 1.0
+    assert 0.0 <= federated_run.test_metrics["macro_precision"] <= 1.0
+    assert 0.0 <= federated_run.test_metrics["macro_recall"] <= 1.0
+    assert set(federated_run.test_metrics["per_class"]) == {"N", "S", "V", "F", "Q"}
 
 
 # ---------------------------------------------------------------------- IT-5
@@ -98,6 +111,29 @@ def test_he_does_not_materially_change_metrics(federated_run, tmp_path):
     plain = federated_run.test_metrics
     assert abs(plain["accuracy"] - he.test_metrics["accuracy"]) < 1e-2
     assert abs(plain["macro_f1"] - he.test_metrics["macro_f1"]) < 1e-2
+
+
+def test_it11_full_core_he_dp_ledger_smoke(tmp_path):
+    r = run_integrated(
+        _root(),
+        "federated_he_dp",
+        seed=SEED,
+        rounds=ROUNDS,
+        device_name=DEVICE,
+        ledger_path=tmp_path / "full_core.jsonl",
+        select_best_validation=True,
+    )
+    assert r.selected_round in range(ROUNDS + 1)
+    assert r.he_included is True
+    assert r.dp_included is True
+    assert r.dp_clip_norm == 3.44
+    assert r.dp_sigma == 1.0
+    assert r.dp_delta == 1e-5
+    assert r.dp_epsilon is not None and r.dp_epsilon > 0.0
+    assert r.he_max_relative_error is not None
+    assert r.he_max_relative_error < 1e-5
+    assert r.ledger_valid is True
+    assert r.ledger_entries > 0
 
 
 # ---------------------------------------------------------------------- IT-6

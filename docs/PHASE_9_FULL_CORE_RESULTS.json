@@ -1,0 +1,1445 @@
+{
+  "conditions": [
+    {
+      "checkpoint_selection": "best validation supported-class macro-F1; round 0 included",
+      "dp_epsilon": null,
+      "dp_sigma": null,
+      "ledger_valid_all": true,
+      "local_epochs": 2,
+      "maximum_he_relative_error": 1.4694006804046554e-07,
+      "mode": "federated_he",
+      "per_class_recall_mean_sd": {
+        "F": {
+          "mean": null,
+          "sd": null
+        },
+        "N": {
+          "mean": 0.9411252767386823,
+          "sd": 0.04592911404584972
+        },
+        "Q": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "S": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "V": {
+          "mean": 0.9635574837310195,
+          "sd": 0.013667665077677544
+        }
+      },
+      "rounds": 50,
+      "runs": [
+        {
+          "dp_epsilon": null,
+          "elapsed_seconds": 336.2129463000001,
+          "environment": {
+            "cuda_available": true,
+            "device": "NVIDIA GeForce GTX 1650",
+            "torch": "2.14.1+cu126",
+            "vram_gb": 4.0
+          },
+          "he_ciphertext_bytes_per_client": 2979871,
+          "he_max_relative_error": 1.4530450698280425e-07,
+          "ledger_entries": 351,
+          "ledger_head": "6c8876adecaac6d270897cb478275c465228aa05b422daaa78d8c74a3ad20149",
+          "ledger_valid": true,
+          "seed": 42,
+          "selected_round": 2,
+          "test_metrics": {
+            "accuracy": 0.8859421734795613,
+            "macro_f1": 0.42972775710568145,
+            "macro_precision": 0.7819760225252689,
+            "macro_recall": 0.48094127666846787,
+            "per_class": {
+              "F": {
+                "recall": null,
+                "support": 0
+              },
+              "N": {
+                "recall": 0.9845026337888388,
+                "support": 13099
+              },
+              "Q": {
+                "recall": 0.0,
+                "support": 2
+              },
+              "S": {
+                "recall": 0.0,
+                "support": 1483
+              },
+              "V": {
+                "recall": 0.9392624728850325,
+                "support": 461
+              }
+            }
+          }
+        },
+        {
+          "dp_epsilon": null,
+          "elapsed_seconds": 335.9345406999996,
+          "environment": {
+            "cuda_available": true,
+            "device": "NVIDIA GeForce GTX 1650",
+            "torch": "2.14.1+cu126",
+            "vram_gb": 4.0
+          },
+          "he_ciphertext_bytes_per_client": 2981040,
+          "he_max_relative_error": 1.4694006804046554e-07,
+          "ledger_entries": 351,
+          "ledger_head": "7fae1af823d69c67c01d0af3a1b106d569a19ee2f31c6541dbcdf1647e557dd6",
+          "ledger_valid": true,
+          "seed": 43,
+          "selected_round": 44,
+          "test_metrics": {
+            "accuracy": 0.8268527750083084,
+            "macro_f1": 0.3347940850924018,
+            "macro_precision": 0.5862367921022555,
+            "macro_recall": 0.4712993275471509,
+            "per_class": {
+              "F": {
+                "recall": null,
+                "support": 0
+              },
+              "N": {
+                "recall": 0.9155660737460874,
+                "support": 13099
+              },
+              "Q": {
+                "recall": 0.0,
+                "support": 2
+              },
+              "S": {
+                "recall": 0.0,
+                "support": 1483
+              },
+              "V": {
+                "recall": 0.9696312364425163,
+                "support": 461
+              }
+            }
+          }
+        },
+        {
+          "dp_epsilon": null,
+          "elapsed_seconds": 336.7727834999996,
+          "environment": {
+            "cuda_available": true,
+            "device": "NVIDIA GeForce GTX 1650",
+            "torch": "2.14.1+cu126",
+            "vram_gb": 4.0
+          },
+          "he_ciphertext_bytes_per_client": 2982667,
+          "he_max_relative_error": 1.468419390729275e-07,
+          "ledger_entries": 351,
+          "ledger_head": "375e44e04e91f5cb8e7905c06172aab31a3a0c352ed49b6940f4a207173a4898",
+          "ledger_valid": true,
+          "seed": 44,
+          "selected_round": 2,
+          "test_metrics": {
+            "accuracy": 0.7904951811232968,
+            "macro_f1": 0.30566852819550394,
+            "macro_precision": 0.5477135912879124,
+            "macro_recall": 0.4608595993236224,
+            "per_class": {
+              "F": {
+                "recall": null,
+                "support": 0
+              },
+              "N": {
+                "recall": 0.8738071608519734,
+                "support": 13099
+              },
+              "Q": {
+                "recall": 0.0,
+                "support": 2
+              },
+              "S": {
+                "recall": 0.0,
+                "support": 1483
+              },
+              "V": {
+                "recall": 0.9696312364425163,
+                "support": 461
+              }
+            }
+          }
+        },
+        {
+          "dp_epsilon": null,
+          "elapsed_seconds": 337.12526720000005,
+          "environment": {
+            "cuda_available": true,
+            "device": "NVIDIA GeForce GTX 1650",
+            "torch": "2.14.1+cu126",
+            "vram_gb": 4.0
+          },
+          "he_ciphertext_bytes_per_client": 2984073,
+          "he_max_relative_error": 1.451991133802751e-07,
+          "ledger_entries": 351,
+          "ledger_head": "e34d26f7a78d7b760f8f988f0e1ad714f530bb488f80f72afcd7ec8cb3b52077",
+          "ledger_valid": true,
+          "seed": 45,
+          "selected_round": 24,
+          "test_metrics": {
+            "accuracy": 0.863143901628448,
+            "macro_f1": 0.3804438500892561,
+            "macro_precision": 0.6631728427802029,
+            "macro_recall": 0.48119675642143867,
+            "per_class": {
+              "F": {
+                "recall": null,
+                "support": 0
+              },
+              "N": {
+                "recall": 0.9573249866402015,
+                "support": 13099
+              },
+              "Q": {
+                "recall": 0.0,
+                "support": 2
+              },
+              "S": {
+                "recall": 0.0,
+                "support": 1483
+              },
+              "V": {
+                "recall": 0.9674620390455532,
+                "support": 461
+              }
+            }
+          }
+        },
+        {
+          "dp_epsilon": null,
+          "elapsed_seconds": 335.27829029999975,
+          "environment": {
+            "cuda_available": true,
+            "device": "NVIDIA GeForce GTX 1650",
+            "torch": "2.14.1+cu126",
+            "vram_gb": 4.0
+          },
+          "he_ciphertext_bytes_per_client": 2982593,
+          "he_max_relative_error": 1.4617164991349435e-07,
+          "ledger_entries": 351,
+          "ledger_head": "61f36dfb1c463b000918090340edcf1902cf2cbd81a4d0f2a61972b731d65c2e",
+          "ledger_valid": true,
+          "seed": 46,
+          "selected_round": 2,
+          "test_metrics": {
+            "accuracy": 0.8781655034895314,
+            "macro_f1": 0.41169800220923547,
+            "macro_precision": 0.7296206554121152,
+            "macro_recall": 0.48655649062644746,
+            "per_class": {
+              "F": {
+                "recall": null,
+                "support": 0
+              },
+              "N": {
+                "recall": 0.9744255286663104,
+                "support": 13099
+              },
+              "Q": {
+                "recall": 0.0,
+                "support": 2
+              },
+              "S": {
+                "recall": 0.0,
+                "support": 1483
+              },
+              "V": {
+                "recall": 0.9718004338394793,
+                "support": 461
+              }
+            }
+          }
+        }
+      ],
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "test_metrics_mean_sd": {
+        "accuracy": {
+          "mean": 0.8489199069458292,
+          "sd": 0.039776507075813324
+        },
+        "macro_f1": {
+          "mean": 0.37246644453841576,
+          "sd": 0.05187191033572952
+        },
+        "macro_precision": {
+          "mean": 0.661743980821551,
+          "sd": 0.0971716184614873
+        },
+        "macro_recall": {
+          "mean": 0.47617069011742547,
+          "sd": 0.010174040069383416
+        }
+      }
+    },
+    {
+      "checkpoint_selection": "best validation supported-class macro-F1; round 0 included",
+      "dp_epsilon": 166.03553359954904,
+      "dp_sigma": 0.5,
+      "ledger_valid_all": true,
+      "local_epochs": 2,
+      "maximum_he_relative_error": 1.7127057971739461e-07,
+      "mode": "federated_he_dp",
+      "per_class_recall_mean_sd": {
+        "F": {
+          "mean": null,
+          "sd": null
+        },
+        "N": {
+          "mean": 0.7394304908771662,
+          "sd": 0.2416722145095215
+        },
+        "Q": {
+          "mean": 0.2,
+          "sd": 0.4472135954999579
+        },
+        "S": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "V": {
+          "mean": 0.7887201735357917,
+          "sd": 0.4410186900284704
+        }
+      },
+      "rounds": 50,
+      "runs": [
+        {
+          "dp_epsilon": 166.03553359954904,
+          "elapsed_seconds": 342.8334175,
+          "environment": {
+            "cuda_available": true,
+            "device": "NVIDIA GeForce GTX 1650",
+            "torch": "2.14.1+cu126",
+            "vram_gb": 4.0
+          },
+          "he_ciphertext_bytes_per_client": 2983051,
+          "he_max_relative_error": 1.7100058223683854e-07,
+          "ledger_entries": 351,
+          "ledger_head": "48b8b8bc85383f9452a952c6d2927b41aeb0e3d7244773077df638b651f0374d",
+          "ledger_valid": true,
+          "seed": 42,
+          "selected_round": 18,
+          "test_metrics": {
+            "accuracy": 0.6653373213692256,
+            "macro_f1": 0.24887155281534243,
+            "macro_precision": 0.49107528374822007,
+            "macro_recall": 0.43015388070060157,
+            "per_class": {
+              "F": {
+                "recall": null,
+                "support": 0
+              },
+              "N": {
+                "recall": 0.7292923123902588,
+                "support": 13099
+              },
+              "Q": {
+                "recall": 0.0,
+                "support": 2
+              },
+              "S": {
+                "recall": 0.0,
+                "support": 1483
+              },
+              "V": {
+                "recall": 0.9913232104121475,
+                "support": 461
+              }
+            }
+          }
+        },
+        {
+          "dp_epsilon": 166.03553359954904,
+          "elapsed_seconds": 333.3786280000004,
+          "environment": {
+            "cuda_available": true,
+            "device": "NVIDIA GeForce GTX 1650",
+            "torch": "2.14.1+cu126",
+            "vram_gb": 4.0
+          },
+          "he_ciphertext_bytes_per_client": 2983351,
+          "he_max_relative_error": 1.7064770487205286e-07,
+          "ledger_entries": 351,
+          "ledger_head": "ca33113a85f83a16821f553d77e9aab457ecc236181e7569de0b04c9a23d4ea5",
+          "ledger_valid": true,
+          "seed": 43,
+          "selected_round": 21,
+          "test_metrics": {
+            "accuracy": 0.3191093386507145,
+            "macro_f1": 0.13912114870559664,
+            "macro_precision": 0.2696237432471102,
+            "macro_recall": 0.3317843225932201,
+            "per_class": {
+              "F": {
+                "recall": null,
+                "support": 0
+              },
+              "N": {
+                "recall": 0.33147568516680664,
+                "support": 13099
+              },
+              "Q": {
+                "recall": 0.0,
+                "support": 2
+              },
+              "S": {
+                "recall": 0.0,
+                "support": 1483
+              },
+              "V": {
+                "recall": 0.9956616052060737,
+                "support": 461
+              }
+            }
+          }
+        },
+        {
+          "dp_epsilon": 166.03553359954904,
+          "elapsed_seconds": 336.51059669999995,
+          "environment": {
+            "cuda_available": true,
+            "device": "NVIDIA GeForce GTX 1650",
+            "torch": "2.14.1+cu126",
+            "vram_gb": 4.0
+          },
+          "he_ciphertext_bytes_per_client": 2981514,
+          "he_max_relative_error": 1.7103498423725027e-07,
+          "ledger_entries": 351,
+          "ledger_head": "b9422b60c6beb432cefa5bae7f30ae41aa0ab4f8998757405e172c375b08bd85",
+          "ledger_valid": true,
+          "seed": 44,
+          "selected_round": 7,
+          "test_metrics": {
+            "accuracy": 0.7397806580259222,
+            "macro_f1": 0.2200213497805717,
+            "macro_precision": 0.4563719862227325,
+            "macro_recall": 0.21242079548057102,
+            "per_class": {
+              "F": {
+                "recall": null,
+                "support": 0
+              },
+              "N": {
+                "recall": 0.8496831819222841,
+                "support": 13099
+              },
+              "Q": {
+                "recall": 0.0,
+                "support": 2
+              },
+              "S": {
+                "recall": 0.0,
+                "support": 1483
+              },
+              "V": {
+                "recall": 0.0,
+                "support": 461
+              }
+            }
+          }
+        },
+        {
+          "dp_epsilon": 166.03553359954904,
+          "elapsed_seconds": 338.8512631000003,
+          "environment": {
+            "cuda_available": true,
+            "device": "NVIDIA GeForce GTX 1650",
+            "torch": "2.14.1+cu126",
+            "vram_gb": 4.0
+          },
+          "he_ciphertext_bytes_per_client": 2981373,
+          "he_max_relative_error": 1.7127057971739461e-07,
+          "ledger_entries": 351,
+          "ledger_head": "45989dfb76614487feb357beedb2e91af8df7c14a481268f7017aaec2da014d6",
+          "ledger_valid": true,
+          "seed": 45,
+          "selected_round": 39,
+          "test_metrics": {
+            "accuracy": 0.8611498836822865,
+            "macro_f1": 0.39882563654470066,
+            "macro_precision": 0.4658206337493145,
+            "macro_recall": 0.7311092367005214,
+            "per_class": {
+              "F": {
+                "recall": null,
+                "support": 0
+              },
+              "N": {
+                "recall": 0.9548057103595694,
+                "support": 13099
+              },
+              "Q": {
+                "recall": 1.0,
+                "support": 2
+              },
+              "S": {
+                "recall": 0.0,
+                "support": 1483
+              },
+              "V": {
+                "recall": 0.9696312364425163,
+                "support": 461
+              }
+            }
+          }
+        },
+        {
+          "dp_epsilon": 166.03553359954904,
+          "elapsed_seconds": 336.85481510000045,
+          "environment": {
+            "cuda_available": true,
+            "device": "NVIDIA GeForce GTX 1650",
+            "torch": "2.14.1+cu126",
+            "vram_gb": 4.0
+          },
+          "he_ciphertext_bytes_per_client": 2982531,
+          "he_max_relative_error": 1.708027883393791e-07,
+          "ledger_entries": 351,
+          "ledger_head": "dc3acec3ed0a5f56338b196b7bba2dfac381cd07c275b84de7dc5bff6b38c20d",
+          "ledger_valid": true,
+          "seed": 46,
+          "selected_round": 46,
+          "test_metrics": {
+            "accuracy": 0.7545363908275174,
+            "macro_f1": 0.2853815570546639,
+            "macro_precision": 0.5258868697017967,
+            "macro_recall": 0.4547200950412833,
+            "per_class": {
+              "F": {
+                "recall": null,
+                "support": 0
+              },
+              "N": {
+                "recall": 0.8318955645469119,
+                "support": 13099
+              },
+              "Q": {
+                "recall": 0.0,
+                "support": 2
+              },
+              "S": {
+                "recall": 0.0,
+                "support": 1483
+              },
+              "V": {
+                "recall": 0.9869848156182213,
+                "support": 461
+              }
+            }
+          }
+        }
+      ],
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "test_metrics_mean_sd": {
+        "accuracy": {
+          "mean": 0.6679827185111332,
+          "sd": 0.2071712270753056
+        },
+        "macro_f1": {
+          "mean": 0.25844424898017504,
+          "sd": 0.09518207616818626
+        },
+        "macro_precision": {
+          "mean": 0.4417557033338348,
+          "sd": 0.09991576758872021
+        },
+        "macro_recall": {
+          "mean": 0.43203766610323946,
+          "sd": 0.19251243357023037
+        }
+      }
+    },
+    {
+      "checkpoint_selection": "best validation supported-class macro-F1; round 0 included",
+      "dp_epsilon": 57.30169282486775,
+      "dp_sigma": 1.0,
+      "ledger_valid_all": true,
+      "local_epochs": 2,
+      "maximum_he_relative_error": 1.7171017948559404e-07,
+      "mode": "federated_he_dp",
+      "per_class_recall_mean_sd": {
+        "F": {
+          "mean": null,
+          "sd": null
+        },
+        "N": {
+          "mean": 0.6438048706008093,
+          "sd": 0.3077548449966923
+        },
+        "Q": {
+          "mean": 0.2,
+          "sd": 0.4472135954999579
+        },
+        "S": {
+          "mean": 0.003236682400539447,
+          "sd": 0.006866702423790137
+        },
+        "V": {
+          "mean": 0.19956616052060738,
+          "sd": 0.44381958977842395
+        }
+      },
+      "rounds": 50,
+      "runs": [
+        {
+          "dp_epsilon": 57.30169282486775,
+          "elapsed_seconds": 339.15796709999995,
+          "environment": {
+            "cuda_available": true,
+            "device": "NVIDIA GeForce GTX 1650",
+            "torch": "2.14.1+cu126",
+            "vram_gb": 4.0
+          },
+          "he_ciphertext_bytes_per_client": 2983393,
+          "he_max_relative_error": 1.707366871211569e-07,
+          "ledger_entries": 351,
+          "ledger_head": "534fb9492174099abfb3b20a007baf4eff9a14d877cb5c760310159427dae9dd",
+          "ledger_valid": true,
+          "seed": 42,
+          "selected_round": 28,
+          "test_metrics": {
+            "accuracy": 0.7925556663343304,
+            "macro_f1": 0.2293759103422428,
+            "macro_precision": 0.47039013797213053,
+            "macro_recall": 0.22772411579909355,
+            "per_class": {
+              "F": {
+                "recall": null,
+                "support": 0
+              },
+              "N": {
+                "recall": 0.9102221543629284,
+                "support": 13099
+              },
+              "Q": {
+                "recall": 0.0,
+                "support": 2
+              },
+              "S": {
+                "recall": 0.0006743088334457181,
+                "support": 1483
+              },
+              "V": {
+                "recall": 0.0,
+                "support": 461
+              }
+            }
+          }
+        },
+        {
+          "dp_epsilon": 57.30169282486775,
+          "elapsed_seconds": 338.0912371000013,
+          "environment": {
+            "cuda_available": true,
+            "device": "NVIDIA GeForce GTX 1650",
+            "torch": "2.14.1+cu126",
+            "vram_gb": 4.0
+          },
+          "he_ciphertext_bytes_per_client": 2983280,
+          "he_max_relative_error": 1.709709327640966e-07,
+          "ledger_entries": 351,
+          "ledger_head": "9169bfe432ff0be4b378c733251cdc515f8b6b63a3b30c6af7e1de848de9782d",
+          "ledger_valid": true,
+          "seed": 43,
+          "selected_round": 47,
+          "test_metrics": {
+            "accuracy": 0.5117979395147889,
+            "macro_f1": 0.16937588298539558,
+            "macro_precision": 0.39941823307909924,
+            "macro_recall": 0.1474809969597454,
+            "per_class": {
+              "F": {
+                "recall": null,
+                "support": 0
+              },
+              "N": {
+                "recall": 0.5877547904420185,
+                "support": 13099
+              },
+              "Q": {
+                "recall": 0.0,
+                "support": 2
+              },
+              "S": {
+                "recall": 0.0,
+                "support": 1483
+              },
+              "V": {
+                "recall": 0.0021691973969631237,
+                "support": 461
+              }
+            }
+          }
+        },
+        {
+          "dp_epsilon": 57.30169282486775,
+          "elapsed_seconds": 339.0414471999993,
+          "environment": {
+            "cuda_available": true,
+            "device": "NVIDIA GeForce GTX 1650",
+            "torch": "2.14.1+cu126",
+            "vram_gb": 4.0
+          },
+          "he_ciphertext_bytes_per_client": 2982371,
+          "he_max_relative_error": 1.7138309278004258e-07,
+          "ledger_entries": 351,
+          "ledger_head": "1dc557e2deec8df1797bfd3924ab300e2ceebf9e1ccc632621a1e5d79a2a5547",
+          "ledger_valid": true,
+          "seed": 44,
+          "selected_round": 13,
+          "test_metrics": {
+            "accuracy": 0.23030907278165502,
+            "macro_f1": 0.09890324290980251,
+            "macro_precision": 0.25837448002806385,
+            "macro_recall": 0.3166160454367284,
+            "per_class": {
+              "F": {
+                "recall": null,
+                "support": 0
+              },
+              "N": {
+                "recall": 0.26429498434995036,
+                "support": 13099
+              },
+              "Q": {
+                "recall": 1.0,
+                "support": 2
+              },
+              "S": {
+                "recall": 0.0,
+                "support": 1483
+              },
+              "V": {
+                "recall": 0.0021691973969631237,
+                "support": 461
+              }
+            }
+          }
+        },
+        {
+          "dp_epsilon": 57.30169282486775,
+          "elapsed_seconds": 338.5749437000013,
+          "environment": {
+            "cuda_available": true,
+            "device": "NVIDIA GeForce GTX 1650",
+            "torch": "2.14.1+cu126",
+            "vram_gb": 4.0
+          },
+          "he_ciphertext_bytes_per_client": 2982707,
+          "he_max_relative_error": 1.7171017948559404e-07,
+          "ledger_entries": 351,
+          "ledger_head": "046881cb71ded9b89c8ab940d1b51209f9f9dedc219f3cb3d1e5daa7756c0b6a",
+          "ledger_valid": true,
+          "seed": 45,
+          "selected_round": 4,
+          "test_metrics": {
+            "accuracy": 0.8712529079428382,
+            "macro_f1": 0.24033698526121047,
+            "macro_precision": 0.7467449792543076,
+            "macro_recall": 0.2536100798231549,
+            "per_class": {
+              "F": {
+                "recall": null,
+                "support": 0
+              },
+              "N": {
+                "recall": 0.9989312161233682,
+                "support": 13099
+              },
+              "Q": {
+                "recall": 0.0,
+                "support": 2
+              },
+              "S": {
+                "recall": 0.015509103169251517,
+                "support": 1483
+              },
+              "V": {
+                "recall": 0.0,
+                "support": 461
+              }
+            }
+          }
+        },
+        {
+          "dp_epsilon": 57.30169282486775,
+          "elapsed_seconds": 338.0563699000013,
+          "environment": {
+            "cuda_available": true,
+            "device": "NVIDIA GeForce GTX 1650",
+            "torch": "2.14.1+cu126",
+            "vram_gb": 4.0
+          },
+          "he_ciphertext_bytes_per_client": 2984365,
+          "he_max_relative_error": 1.7158298215991405e-07,
+          "ledger_entries": 351,
+          "ledger_head": "4a39561873c5d94ff698cb20a24f38f2fba0d1251cc4b2e16a3206721a08392f",
+          "ledger_valid": true,
+          "seed": 46,
+          "selected_round": 5,
+          "test_metrics": {
+            "accuracy": 0.42904619474908606,
+            "macro_f1": 0.18538871853540198,
+            "macro_precision": 0.4495713229981467,
+            "macro_recall": 0.36282840388372284,
+            "per_class": {
+              "F": {
+                "recall": null,
+                "support": 0
+              },
+              "N": {
+                "recall": 0.4578212077257806,
+                "support": 13099
+              },
+              "Q": {
+                "recall": 0.0,
+                "support": 2
+              },
+              "S": {
+                "recall": 0.0,
+                "support": 1483
+              },
+              "V": {
+                "recall": 0.9934924078091106,
+                "support": 461
+              }
+            }
+          }
+        }
+      ],
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "test_metrics_mean_sd": {
+        "accuracy": {
+          "mean": 0.5669923562645397,
+          "sd": 0.26404757651379435
+        },
+        "macro_f1": {
+          "mean": 0.18467614800681068,
+          "sd": 0.05632005564621057
+        },
+        "macro_precision": {
+          "mean": 0.4648998306663496,
+          "sd": 0.17793422554630944
+        },
+        "macro_recall": {
+          "mean": 0.261651928380489,
+          "sd": 0.08292843712395344
+        }
+      }
+    },
+    {
+      "checkpoint_selection": "best validation supported-class macro-F1; round 0 included",
+      "dp_epsilon": 22.019852327713252,
+      "dp_sigma": 2.0,
+      "ledger_valid_all": true,
+      "local_epochs": 2,
+      "maximum_he_relative_error": 1.709665387652893e-07,
+      "mode": "federated_he_dp",
+      "per_class_recall_mean_sd": {
+        "F": {
+          "mean": null,
+          "sd": null
+        },
+        "N": {
+          "mean": 0.5515535537063898,
+          "sd": 0.28533014160429193
+        },
+        "Q": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "S": {
+          "mean": 0.013621038435603507,
+          "sd": 0.028973317279274952
+        },
+        "V": {
+          "mean": 0.19956616052060738,
+          "sd": 0.4462435009327129
+        }
+      },
+      "rounds": 50,
+      "runs": [
+        {
+          "dp_epsilon": 22.019852327713252,
+          "elapsed_seconds": 339.1923437000005,
+          "environment": {
+            "cuda_available": true,
+            "device": "NVIDIA GeForce GTX 1650",
+            "torch": "2.14.1+cu126",
+            "vram_gb": 4.0
+          },
+          "he_ciphertext_bytes_per_client": 2982832,
+          "he_max_relative_error": 1.7017285201619084e-07,
+          "ledger_entries": 351,
+          "ledger_head": "d74ef8573e9d2d75a3b8b47e53422fb5d976788ea0e8b022a521014982f68ef4",
+          "ledger_valid": true,
+          "seed": 42,
+          "selected_round": 24,
+          "test_metrics": {
+            "accuracy": 0.2769690927218345,
+            "macro_f1": 0.11686644539849503,
+            "macro_precision": 0.40554602992566025,
+            "macro_recall": 0.09402967453054871,
+            "per_class": {
+              "F": {
+                "recall": null,
+                "support": 0
+              },
+              "N": {
+                "recall": 0.31071074127796017,
+                "support": 13099
+              },
+              "Q": {
+                "recall": 0.0,
+                "support": 2
+              },
+              "S": {
+                "recall": 0.06540795684423466,
+                "support": 1483
+              },
+              "V": {
+                "recall": 0.0,
+                "support": 461
+              }
+            }
+          }
+        },
+        {
+          "dp_epsilon": 22.019852327713252,
+          "elapsed_seconds": 338.5067388999996,
+          "environment": {
+            "cuda_available": true,
+            "device": "NVIDIA GeForce GTX 1650",
+            "torch": "2.14.1+cu126",
+            "vram_gb": 4.0
+          },
+          "he_ciphertext_bytes_per_client": 2982893,
+          "he_max_relative_error": 1.7078208645752005e-07,
+          "ledger_entries": 351,
+          "ledger_head": "73fbf10c2b689e77a57dce22650cd19362515ac1ce04e6eb2fc4e3f962b7dfd4",
+          "ledger_valid": true,
+          "seed": 43,
+          "selected_round": 2,
+          "test_metrics": {
+            "accuracy": 0.5650382186773014,
+            "macro_f1": 0.18450753136259063,
+            "macro_precision": 0.4277017508553029,
+            "macro_recall": 0.16224520955798152,
+            "per_class": {
+              "F": {
+                "recall": null,
+                "support": 0
+              },
+              "N": {
+                "recall": 0.6489808382319261,
+                "support": 13099
+              },
+              "Q": {
+                "recall": 0.0,
+                "support": 2
+              },
+              "S": {
+                "recall": 0.0,
+                "support": 1483
+              },
+              "V": {
+                "recall": 0.0,
+                "support": 461
+              }
+            }
+          }
+        },
+        {
+          "dp_epsilon": 22.019852327713252,
+          "elapsed_seconds": 337.78475680000156,
+          "environment": {
+            "cuda_available": true,
+            "device": "NVIDIA GeForce GTX 1650",
+            "torch": "2.14.1+cu126",
+            "vram_gb": 4.0
+          },
+          "he_ciphertext_bytes_per_client": 2983293,
+          "he_max_relative_error": 1.7064588223334564e-07,
+          "ledger_entries": 351,
+          "ledger_head": "340b72b4543491f3c1b48de822dc05aa650e7f6c6c139ef5682a396b81c500cb",
+          "ledger_valid": true,
+          "seed": 44,
+          "selected_round": 8,
+          "test_metrics": {
+            "accuracy": 0.3129278830176138,
+            "macro_f1": 0.13686316647240548,
+            "macro_precision": 0.4018176515520389,
+            "macro_recall": 0.33053259186382894,
+            "per_class": {
+              "F": {
+                "recall": null,
+                "support": 0
+              },
+              "N": {
+                "recall": 0.3242995648522788,
+                "support": 13099
+              },
+              "Q": {
+                "recall": 0.0,
+                "support": 2
+              },
+              "S": {
+                "recall": 0.0,
+                "support": 1483
+              },
+              "V": {
+                "recall": 0.9978308026030369,
+                "support": 461
+              }
+            }
+          }
+        },
+        {
+          "dp_epsilon": 22.019852327713252,
+          "elapsed_seconds": 336.98017289999916,
+          "environment": {
+            "cuda_available": true,
+            "device": "NVIDIA GeForce GTX 1650",
+            "torch": "2.14.1+cu126",
+            "vram_gb": 4.0
+          },
+          "he_ciphertext_bytes_per_client": 2983334,
+          "he_max_relative_error": 1.7036784930351458e-07,
+          "ledger_entries": 351,
+          "ledger_head": "32ade2835a40dde9ba24436fbf68ad745f8bd4354898131db117c4beb2c35f16",
+          "ledger_valid": true,
+          "seed": 45,
+          "selected_round": 48,
+          "test_metrics": {
+            "accuracy": 0.4132934529744101,
+            "macro_f1": 0.1532199141131603,
+            "macro_precision": 0.28587493854231466,
+            "macro_recall": 0.1192711482868391,
+            "per_class": {
+              "F": {
+                "recall": null,
+                "support": 0
+              },
+              "N": {
+                "recall": 0.47438735781357355,
+                "support": 13099
+              },
+              "Q": {
+                "recall": 0.0,
+                "support": 2
+              },
+              "S": {
+                "recall": 0.0026972353337828725,
+                "support": 1483
+              },
+              "V": {
+                "recall": 0.0,
+                "support": 461
+              }
+            }
+          }
+        },
+        {
+          "dp_epsilon": 22.019852327713252,
+          "elapsed_seconds": 338.48613040000055,
+          "environment": {
+            "cuda_available": true,
+            "device": "NVIDIA GeForce GTX 1650",
+            "torch": "2.14.1+cu126",
+            "vram_gb": 4.0
+          },
+          "he_ciphertext_bytes_per_client": 2983462,
+          "he_max_relative_error": 1.709665387652893e-07,
+          "ledger_entries": 351,
+          "ledger_head": "fc2da2087029baabbfd59308903420fd1069d1cab21fe948eb679303538b0e9d",
+          "ledger_valid": true,
+          "seed": 46,
+          "selected_round": 26,
+          "test_metrics": {
+            "accuracy": 0.8701229644400132,
+            "macro_f1": 0.23263790162069947,
+            "macro_precision": 0.4352929440712908,
+            "macro_recall": 0.2498473165890526,
+            "per_class": {
+              "F": {
+                "recall": null,
+                "support": 0
+              },
+              "N": {
+                "recall": 0.9993892663562104,
+                "support": 13099
+              },
+              "Q": {
+                "recall": 0.0,
+                "support": 2
+              },
+              "S": {
+                "recall": 0.0,
+                "support": 1483
+              },
+              "V": {
+                "recall": 0.0,
+                "support": 461
+              }
+            }
+          }
+        }
+      ],
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "test_metrics_mean_sd": {
+        "accuracy": {
+          "mean": 0.48767032236623464,
+          "sd": 0.2412040950069624
+        },
+        "macro_f1": {
+          "mean": 0.16481899179347018,
+          "sd": 0.04528398336800957
+        },
+        "macro_precision": {
+          "mean": 0.3912466629893215,
+          "sd": 0.06059799154134023
+        },
+        "macro_recall": {
+          "mean": 0.19118518816565017,
+          "sd": 0.09786124047827988
+        }
+      }
+    },
+    {
+      "checkpoint_selection": "best validation supported-class macro-F1; round 0 included",
+      "dp_epsilon": 9.234958991683898,
+      "dp_sigma": 4.0,
+      "ledger_valid_all": true,
+      "local_epochs": 2,
+      "maximum_he_relative_error": 1.717276577951887e-07,
+      "mode": "federated_he_dp",
+      "per_class_recall_mean_sd": {
+        "F": {
+          "mean": null,
+          "sd": null
+        },
+        "N": {
+          "mean": 0.6504771356592106,
+          "sd": 0.37246635622296054
+        },
+        "Q": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "S": {
+          "mean": 0.007687120701281187,
+          "sd": 0.01681450968955583
+        },
+        "V": {
+          "mean": 0.19956616052060738,
+          "sd": 0.4462435009327129
+        }
+      },
+      "rounds": 50,
+      "runs": [
+        {
+          "dp_epsilon": 9.234958991683898,
+          "elapsed_seconds": 339.1531764000001,
+          "environment": {
+            "cuda_available": true,
+            "device": "NVIDIA GeForce GTX 1650",
+            "torch": "2.14.1+cu126",
+            "vram_gb": 4.0
+          },
+          "he_ciphertext_bytes_per_client": 2981472,
+          "he_max_relative_error": 1.7057368945408522e-07,
+          "ledger_entries": 351,
+          "ledger_head": "d0e7f729c30fbb208bad2669d4137e48f596876cc5e9c78b5d594931d8c0a812",
+          "ledger_valid": true,
+          "seed": 42,
+          "selected_round": 38,
+          "test_metrics": {
+            "accuracy": 0.842073778664008,
+            "macro_f1": 0.2316087751371115,
+            "macro_precision": 0.8889902462985053,
+            "macro_recall": 0.24179326666157722,
+            "per_class": {
+              "F": {
+                "recall": null,
+                "support": 0
+              },
+              "N": {
+                "recall": 0.9671730666463089,
+                "support": 13099
+              },
+              "Q": {
+                "recall": 0.0,
+                "support": 2
+              },
+              "S": {
+                "recall": 0.0,
+                "support": 1483
+              },
+              "V": {
+                "recall": 0.0,
+                "support": 461
+              }
+            }
+          }
+        },
+        {
+          "dp_epsilon": 9.234958991683898,
+          "elapsed_seconds": 339.5217983000002,
+          "environment": {
+            "cuda_available": true,
+            "device": "NVIDIA GeForce GTX 1650",
+            "torch": "2.14.1+cu126",
+            "vram_gb": 4.0
+          },
+          "he_ciphertext_bytes_per_client": 2981027,
+          "he_max_relative_error": 1.7084286885652026e-07,
+          "ledger_entries": 351,
+          "ledger_head": "56cbb804bf5a0ed995d2b9ce6aa90d42f5d757ecd9fb47f2b5636f02255f1bf1",
+          "ledger_valid": true,
+          "seed": 43,
+          "selected_round": 2,
+          "test_metrics": {
+            "accuracy": 0.7515453639082752,
+            "macro_f1": 0.21831556997219648,
+            "macro_precision": 0.44178323044463547,
+            "macro_recall": 0.21579891594778228,
+            "per_class": {
+              "F": {
+                "recall": null,
+                "support": 0
+              },
+              "N": {
+                "recall": 0.8631956637911291,
+                "support": 13099
+              },
+              "Q": {
+                "recall": 0.0,
+                "support": 2
+              },
+              "S": {
+                "recall": 0.0,
+                "support": 1483
+              },
+              "V": {
+                "recall": 0.0,
+                "support": 461
+              }
+            }
+          }
+        },
+        {
+          "dp_epsilon": 9.234958991683898,
+          "elapsed_seconds": 338.5118001000001,
+          "environment": {
+            "cuda_available": true,
+            "device": "NVIDIA GeForce GTX 1650",
+            "torch": "2.14.1+cu126",
+            "vram_gb": 4.0
+          },
+          "he_ciphertext_bytes_per_client": 2982212,
+          "he_max_relative_error": 1.717276577951887e-07,
+          "ledger_entries": 351,
+          "ledger_head": "1709d2f5e76e8a94bcfd2fbc4fe7277b8a032582be9027e7a0a90d4d8e887f73",
+          "ledger_valid": true,
+          "seed": 44,
+          "selected_round": 8,
+          "test_metrics": {
+            "accuracy": 0.2945829179129279,
+            "macro_f1": 0.130653270631062,
+            "macro_precision": 0.3957104634951203,
+            "macro_recall": 0.3252650141861436,
+            "per_class": {
+              "F": {
+                "recall": null,
+                "support": 0
+              },
+              "N": {
+                "recall": 0.3032292541415375,
+                "support": 13099
+              },
+              "Q": {
+                "recall": 0.0,
+                "support": 2
+              },
+              "S": {
+                "recall": 0.0,
+                "support": 1483
+              },
+              "V": {
+                "recall": 0.9978308026030369,
+                "support": 461
+              }
+            }
+          }
+        },
+        {
+          "dp_epsilon": 9.234958991683898,
+          "elapsed_seconds": 339.2020127000005,
+          "environment": {
+            "cuda_available": true,
+            "device": "NVIDIA GeForce GTX 1650",
+            "torch": "2.14.1+cu126",
+            "vram_gb": 4.0
+          },
+          "he_ciphertext_bytes_per_client": 2982078,
+          "he_max_relative_error": 1.707884330879997e-07,
+          "ledger_entries": 351,
+          "ledger_head": "8182bdbad7a5785c2be51917fe846d6c3fa8b80358371da3b13b9c1ad3b367bc",
+          "ledger_valid": true,
+          "seed": 45,
+          "selected_round": 35,
+          "test_metrics": {
+            "accuracy": 0.16955799268860086,
+            "macro_f1": 0.07945260091829542,
+            "macro_precision": 0.33317849755602963,
+            "macro_recall": 0.05705846245746061,
+            "per_class": {
+              "F": {
+                "recall": null,
+                "support": 0
+              },
+              "N": {
+                "recall": 0.19047255515688222,
+                "support": 13099
+              },
+              "Q": {
+                "recall": 0.0,
+                "support": 2
+              },
+              "S": {
+                "recall": 0.037761294672960216,
+                "support": 1483
+              },
+              "V": {
+                "recall": 0.0,
+                "support": 461
+              }
+            }
+          }
+        },
+        {
+          "dp_epsilon": 9.234958991683898,
+          "elapsed_seconds": 338.37813769999957,
+          "environment": {
+            "cuda_available": true,
+            "device": "NVIDIA GeForce GTX 1650",
+            "torch": "2.14.1+cu126",
+            "vram_gb": 4.0
+          },
+          "he_ciphertext_bytes_per_client": 2983169,
+          "he_max_relative_error": 1.7158541926068426e-07,
+          "ledger_entries": 351,
+          "ledger_head": "4b3ff3c3a95c8e719179ba29d350bef27045fc1710317d8f9e8f77f2e47b11b0",
+          "ledger_valid": true,
+          "seed": 46,
+          "selected_round": 26,
+          "test_metrics": {
+            "accuracy": 0.8083084081090063,
+            "macro_f1": 0.22379493921339866,
+            "macro_precision": 0.287954754543212,
+            "macro_recall": 0.2322473618484103,
+            "per_class": {
+              "F": {
+                "recall": null,
+                "support": 0
+              },
+              "N": {
+                "recall": 0.9283151385601954,
+                "support": 13099
+              },
+              "Q": {
+                "recall": 0.0,
+                "support": 2
+              },
+              "S": {
+                "recall": 0.0006743088334457181,
+                "support": 1483
+              },
+              "V": {
+                "recall": 0.0,
+                "support": 461
+              }
+            }
+          }
+        }
+      ],
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "test_metrics_mean_sd": {
+        "accuracy": {
+          "mean": 0.5732136922565636,
+          "sd": 0.31620028811019785
+        },
+        "macro_f1": {
+          "mean": 0.1767650311744128,
+          "sd": 0.06808468865895377
+        },
+        "macro_precision": {
+          "mean": 0.46952343846750055,
+          "sd": 0.2417268123220451
+        },
+        "macro_recall": {
+          "mean": 0.2144326042202748,
+          "sd": 0.0976195188483553
+        }
+      }
+    }
+  ],
+  "protocol": {
+    "aggregation": "sample-count-weighted FedAvg",
+    "checkpoint_selection": "best validation supported-class macro-F1; round 0 included",
+    "dp_clip_norm": 3.44,
+    "dp_delta": 1e-05,
+    "he": "CKKS, polynomial modulus degree 8192",
+    "local_epochs": 2,
+    "macro_metric_support": "classes with true test support; F absent",
+    "participants": "all five clients every round",
+    "rounds": 50,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "summary_uncertainty": "sample standard deviation across seeds",
+    "test_evaluation": "once per seed after checkpoint selection"
+  },
+  "title": "Phase 9 full-core integration experiments"
+}

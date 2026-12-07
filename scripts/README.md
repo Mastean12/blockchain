@@ -44,3 +44,21 @@ python -m scripts.run_phase5_federated --experiment phase5_f3_fedavg_severe --ou
 ```
 
 Approved hyperparameters are recorded in every config and enforced by the config gate: 50 rounds, 2 local epochs, all five clients every round, FedProx proximal_mu 0.01. The runner writes per-round global and client metrics, aggregation weights, per-class metrics, communication volume, round duration and resume state. See [the Phase 5 implementation plan](../docs/PHASE_5_IMPLEMENTATION_PLAN.md).
+
+## Phase 9 full-core integration experiments
+
+The full-core runner composes FedAvg, CKKS aggregation, client-level DP (when selected), and the
+hash-chain ledger. Its full-budget defaults match the frozen federated recipe: 50 rounds and 2
+local epochs, with seeds 42–46. Checkpoint selection uses validation supported-class macro-F1,
+including round 0; the test split is evaluated once after selection. Each seed writes a result
+JSON and ledger, and the output directory also receives the aggregate summary. Existing output
+directories are never overwritten.
+
+```powershell
+python -m scripts.run_phase9_full_core --mode federated_he --device cuda --output-dir experiments/logs/phase9/full_core_he
+python -m scripts.run_phase9_full_core --mode federated_he_dp --sigma 0.5 --device cuda --output-dir experiments/logs/phase9/full_core_he_dp_sigma0.5
+```
+
+DP sigma is restricted to the approved values 0.5, 1.0, 2.0, and 4.0; the default is 0.5.
+Use `--seeds` and `--rounds` only for an explicitly scoped run. Do not compare a short smoke run
+against the full-budget Phase 6 results.
