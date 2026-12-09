@@ -161,21 +161,31 @@ def _environment() -> dict[str, Any]:
     return info
 
 
-def _load_f3(project_root: Path) -> tuple[dict[str, Any], Any, dict[str, Any], dict[str, Any]]:
-    """Load the frozen config, data, partition and per-client splits."""
-    config = load_config(project_root / "configs" / "models" / "phase4_cnn_v1.yaml")
-    federated_config = json.loads(
-        (project_root / "configs" / "federated" / "phase5_f3_fedavg_severe.yaml")
-        .read_text(encoding="utf-8")
-        .replace("", "") or "{}"
-    ) if False else None
-
+def _load_integrated_data(
+    project_root: Path,
+    model_config_path: Path | None = None,
+    federated_config_path: Path | None = None,
+    partition_manifest_path: Path | None = None,
+) -> tuple[dict[str, Any], Any, dict[str, Any], dict[str, Any]]:
+    """Load explicitly selected integration inputs; defaults preserve the Phase 9 baseline."""
     import yaml
 
+    model_config_path = model_config_path or (
+        project_root / "configs" / "models" / "phase4_cnn_v1.yaml"
+    )
+    federated_config_path = federated_config_path or (
+        project_root / "configs" / "federated" / "phase5_f3_fedavg_severe.yaml"
+    )
+    config = load_config(model_config_path)
     fed = yaml.safe_load(
-        (project_root / "configs" / "federated" / "phase5_f3_fedavg_severe.yaml").read_text(encoding="utf-8")
+        federated_config_path.read_text(encoding="utf-8")
     )
     config = {**config, "federated": fed["federated"], "partition": fed["partition"]}
+    if partition_manifest_path is not None:
+        config["partition"] = {
+            **config["partition"],
+            "manifest_path": str(partition_manifest_path),
+        }
 
     data = load_phase4_data(project_root, config)
     partition = json.loads(
@@ -200,6 +210,10 @@ def run_integrated(
     local_epochs: int = 1,
     dp_sigma: float = 1.0,
     select_best_validation: bool = False,
+    model_config_path: Path | None = None,
+    federated_config_path: Path | None = None,
+    partition_manifest_path: Path | None = None,
+    privacy_config_path: Path | None = None,
 ) -> IntegrationResult:
     """Run one integration pass.
 
@@ -218,7 +232,15 @@ def run_integrated(
         raise IntegrationError("DP sigma must be one of the approved values: 0.5, 1.0, 2.0, 4.0")
 
     started = time.perf_counter()
-    config, data, partition, splits = _load_f3(project_root)
+    config, data, partition, splits = _load_integrated_data(
+        project_root,
+        model_config_path,
+        federated_config_path,
+        partition_manifest_path,
+    )
+    model_config_path = model_config_path or (
+        project_root / "configs" / "models" / "phase4_cnn_v1.yaml"
+    )
     training = config["training"]
     device = torch.device(device_name if torch.cuda.is_available() else "cpu")
     classes = list(training["early_stopping"]["classes"])
@@ -267,7 +289,15 @@ def run_integrated(
     # ------------------------------------------------------------------ federated (optionally HE and HE+DP)
     use_he = mode in ("federated_he", "federated_he_dp")
     use_dp = mode == "federated_he_dp"
-    dp_clip_norm = 3.44 if use_dp else None
+    dp_clip_norm = None
+    if use_dp:
+        import yaml
+
+        privacy_config_path = privacy_config_path or (
+            project_root / "configs" / "privacy" / "phase6_p3a_he_dp_sigma1.0.yaml"
+        )
+        privacy_document = yaml.safe_load(privacy_config_path.read_text(encoding="utf-8"))
+        dp_clip_norm = float(privacy_document["privacy"]["clip_norm"])
     active_dp_sigma = dp_sigma if use_dp else None
     dp_delta = 1e-5 if use_dp else None
     if use_dp:
@@ -288,7 +318,7 @@ def run_integrated(
     if ledger is not None:
         ledger.append(make_event("RunRegistered", {
             "run_id": run_id,
-            "config_sha256": _sha256_file(project_root / "configs" / "models" / "phase4_cnn_v1.yaml"),
+            "config_sha256": _sha256_file(model_config_path),
             "split_sha256": data.split_manifest_sha256,
             "client_manifest_sha256": data.client_manifest_sha256,
             "model_arch_id": "compact_cnn_v1",

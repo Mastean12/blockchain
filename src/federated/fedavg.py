@@ -192,6 +192,18 @@ def _write_json(path: Path, payload: dict[str, Any]) -> None:
         file.write("\n")
 
 
+def _save_state_snapshot(path: Path, state: dict[str, torch.Tensor]) -> None:
+    if path.exists():
+        existing = torch.load(path, map_location="cpu", weights_only=True)
+        if existing.keys() != state.keys() or any(
+            not torch.equal(existing[key], state[key]) for key in state
+        ):
+            raise FederatedError(f"Refusing to overwrite a different checkpoint: {path}")
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    torch.save(state, path)
+
+
 def run_federated(
     project_root: Path,
     config: dict[str, Any],
@@ -202,6 +214,8 @@ def run_federated(
     device_name: str,
     seed: int,
     resume: bool = False,
+    aggregation_weighting: str = "sample_count",
+    collect_update_norms: bool = False,
 ) -> dict[str, Any]:
     """Run one federated experiment for one seed. Writes round-level artefacts."""
     federated = config["federated"]
@@ -211,6 +225,8 @@ def run_federated(
     fraction = float(federated["participation_fraction"])
     method = str(federated["method"])
     proximal_mu = float(federated.get("proximal_mu") or 0.0)
+    if aggregation_weighting not in {"sample_count", "uniform"}:
+        raise FederatedError(f"Unknown aggregation weighting: {aggregation_weighting}")
     if method == "fedprox" and proximal_mu <= 0:
         raise FederatedError("FedProx requires a positive proximal_mu")
     if method == "fedavg" and proximal_mu != 0.0:
@@ -227,7 +243,7 @@ def run_federated(
 
     output_dir = output_dir.resolve()
     state_path = output_dir / "rounds_state.json"
-    last_state_path = output_dir / "checkpoints" / "latest_global_state.pt"
+    checkpoint_dir = output_dir / "checkpoints"
     if resume:
         if not state_path.is_file():
             raise FileNotFoundError(f"Cannot resume; no round state at {state_path}")
@@ -235,9 +251,36 @@ def run_federated(
             state = json.load(file)
         if state.get("seed") != seed or state.get("method") != method:
             raise FederatedError("Cannot resume: seed or method differs")
+        if state.get("aggregation_weighting", "sample_count") != aggregation_weighting:
+            raise FederatedError("Cannot resume: aggregation weighting differs")
         start_round = int(state["next_round"])
+        if start_round <= 0:
+            raise FederatedError("Cannot resume before a validation round has completed")
+        latest_state_path = checkpoint_dir / f"global_state_round_{start_round - 1}.pt"
+        if not latest_state_path.is_file():
+            raise FileNotFoundError(f"Cannot resume; no latest state at {latest_state_path}")
+        global_state = torch.load(latest_state_path, map_location="cpu", weights_only=True)
     else:
-        if output_dir.exists() and any(output_dir.iterdir()):
+        contents = list(output_dir.iterdir()) if output_dir.exists() else []
+        unexpected = [
+            path.name for path in contents
+            if path.name not in {"config.json", "run_metadata.json", "rounds.json"}
+            and path.name != "checkpoints"
+        ]
+        checkpoint_names = {
+            path.name for path in (checkpoint_dir.iterdir() if checkpoint_dir.is_dir() else [])
+        }
+        recoverable_initial_checkpoints = (
+            "checkpoints" in {path.name for path in contents}
+            and checkpoint_names == {
+                "global_state_round_0.pt",
+                "best_global_state_round_0.pt",
+            }
+        )
+        if unexpected or (
+            "checkpoints" in {path.name for path in contents}
+            and not recoverable_initial_checkpoints
+        ):
             raise FileExistsError(f"Refusing to overwrite federated output: {output_dir}")
         output_dir.mkdir(parents=True, exist_ok=True)
         start_round = 0
@@ -246,13 +289,18 @@ def run_federated(
             "method": method,
             "next_round": 0,
             "rounds": [],
+            "aggregation_weighting": aggregation_weighting,
             "selection_metric": training["early_stopping"]["metric"],
             "started_at_utc": datetime.now(timezone.utc).isoformat(),
         }
 
     seed_everything(seed, bool(training["deterministic_algorithms"]))
     model = _model(config, device)
-    global_state = _cpu_state_dict(model)
+    trainable_keys = [
+        name for name, parameter in model.named_parameters() if parameter.requires_grad
+    ]
+    if not resume:
+        global_state = _cpu_state_dict(model)
 
     rounds_log = state["rounds"]
     selection_classes = list(training["early_stopping"]["classes"])
@@ -264,45 +312,51 @@ def run_federated(
         "validation_loss": None,
     }
 
-    # On resume the in-memory best state is gone; recover the selected round from the log
-    # and rebuild the checkpoint from the last persisted global state.
+    # Keep both the latest state and the best validation-selected state across crashes.
     if resume:
         completed = [record for record in rounds_log if record.get("validation_macro_f1") is not None]
         if completed and completed[-1]["round"] <= rounds:
             chosen = max(completed, key=lambda record: (record["validation_macro_f1"], -record["round"]))
-            if chosen["round"] > 0 and last_state_path.is_file():
-                # The persisted state is the latest round, not necessarily the best one;
-                # restrict resume to the common case where the latest round is the best.
-                latest = completed[-1]["round"]
-                if chosen["round"] == latest:
-                    best = {
-                        "score": float(chosen["validation_macro_f1"]),
-                        "round": int(chosen["round"]),
-                        "state": torch.load(last_state_path, map_location="cpu"),
-                        "validation_metrics": None,
-                        "validation_loss": chosen["validation_loss"],
-                    }
+            best = {
+                "score": float(chosen["validation_macro_f1"]),
+                "round": int(chosen["round"]),
+                "state": torch.load(
+                    checkpoint_dir / f"best_global_state_round_{chosen['round']}.pt",
+                    map_location="cpu",
+                    weights_only=True,
+                ),
+                "validation_metrics": None,
+                "validation_loss": chosen["validation_loss"],
+            }
 
     metadata_path = output_dir / "run_metadata.json"
     if not resume:
-        _write_json(
-            metadata_path,
-            {
-                "seed": seed,
-                "method": method,
-                "rounds": rounds,
-                "local_epochs": local_epochs,
-                "participation_fraction": fraction,
-                "proximal_mu": proximal_mu,
-                "aggregation": "sample_count_weighted_state_dict",
-                "batchnorm_handling": "running_statistics_weighted_by_sample_count",
-                "optimizer_state_policy": "reset_each_round",
-                "config_sha256": hashlib.sha256(config_path.read_bytes()).hexdigest(),
-                "split_manifest_sha256": data.split_manifest_sha256,
-                "client_manifest_sha256": data.client_manifest_sha256,
-                "environment": environment_metadata(device),
-            },
-        )
+        metadata = {
+            "seed": seed,
+            "method": method,
+            "rounds": rounds,
+            "local_epochs": local_epochs,
+            "participation_fraction": fraction,
+            "proximal_mu": proximal_mu,
+            "aggregation": f"{aggregation_weighting}_weighted_state_dict",
+            "aggregation_weighting": aggregation_weighting,
+            "batchnorm_handling": (
+                "running_statistics_weighted_by_sample_count"
+                if aggregation_weighting == "sample_count"
+                else "running_statistics_weighted_uniformly"
+            ),
+            "optimizer_state_policy": "reset_each_round",
+            "config_sha256": hashlib.sha256(config_path.read_bytes()).hexdigest(),
+            "split_manifest_sha256": data.split_manifest_sha256,
+            "client_manifest_sha256": data.client_manifest_sha256,
+            "environment": environment_metadata(device),
+        }
+        if metadata_path.exists():
+            saved_metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+            if saved_metadata != metadata:
+                raise FederatedError("Cannot resume: saved run metadata differs")
+        else:
+            _write_json(metadata_path, metadata)
 
     invocation_started = time.perf_counter()
 
@@ -321,6 +375,7 @@ def run_federated(
                 "local_losses": {},
                 "validation_loss": validation_loss,
                 "validation_macro_f1": validation_metrics["macro_f1"],
+                "validation_accuracy": validation_metrics["accuracy"],
                 "seconds": time.perf_counter() - round_started,
                 "bytes_down": 0,
                 "bytes_up": 0,
@@ -332,6 +387,7 @@ def run_federated(
             local_losses = {}
             client_metrics = {}
             client_weights = {}
+            client_update_norms = {}
             samples = 0
             for client_id in participants:
                 result = train_local(
@@ -343,9 +399,21 @@ def run_federated(
                     seed=seed * 1000 + round_index * 10 + client_ids.index(client_id),
                     proximal_mu=proximal_mu,
                 )
-                local_states.append((result["state"], result["samples"]))
+                aggregation_count = result["samples"] if aggregation_weighting == "sample_count" else 1
+                local_states.append((result["state"], aggregation_count))
                 local_losses[client_id] = result["loss"]
                 samples += result["samples"]
+                if collect_update_norms:
+                    parameter_delta = torch.cat([
+                        (
+                            result["state"][name].to(torch.float64)
+                            - global_state[name].to(torch.float64)
+                        ).reshape(-1)
+                        for name in trainable_keys
+                    ])
+                    client_update_norms[client_id] = float(
+                        torch.linalg.vector_norm(parameter_delta).item()
+                    )
 
                 # Client-level evaluation on the client's own training partition, plus the
                 # shared validation partition. Training-partition metrics are descriptive
@@ -370,8 +438,9 @@ def run_federated(
                         name: dict(local_val_metrics["per_class"][name]) for name in CLASS_ORDER
                     },
                 }
+            aggregate_total = sum(weight for _, weight in local_states)
             for index, client_id in enumerate(participants):
-                client_weights[client_id] = float(local_states[index][1]) / float(samples)
+                client_weights[client_id] = float(local_states[index][1]) / float(aggregate_total)
             global_state = weighted_state_dict(local_states)
             model.load_state_dict({key: value.to(device) for key, value in global_state.items()})
             validation_loss, validation_metrics = evaluate_model(
@@ -387,8 +456,10 @@ def run_federated(
                 "local_losses": local_losses,
                 "aggregation_weights": client_weights,
                 "client_metrics": client_metrics,
+                "client_update_norms": client_update_norms,
                 "validation_loss": validation_loss,
                 "validation_macro_f1": validation_metrics["macro_f1"],
+                "validation_accuracy": validation_metrics["accuracy"],
                 "validation_balanced_accuracy": _balanced_accuracy(validation_metrics),
                 "validation_per_class": {
                     name: dict(validation_metrics["per_class"][name]) for name in CLASS_ORDER
@@ -410,11 +481,17 @@ def run_federated(
                 "validation_metrics": validation_metrics,
                 "validation_loss": validation_loss,
             }
+            _save_state_snapshot(
+                checkpoint_dir / f"best_global_state_round_{round_index}.pt",
+                best["state"],
+            )
 
         rounds_log.append(round_record)
         state["next_round"] = round_index + 1
-        last_state_path.parent.mkdir(parents=True, exist_ok=True)
-        torch.save(global_state, last_state_path)
+        _save_state_snapshot(
+            checkpoint_dir / f"global_state_round_{round_index}.pt",
+            global_state,
+        )
         _write_json(
             output_dir / "rounds.json",
             {"seed": seed, "method": method, "rounds": rounds_log},

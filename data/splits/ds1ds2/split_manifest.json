@@ -1,0 +1,289 @@
+{
+  "class_counts_before_boundary_drops": {
+    "test": {
+      "F": 388,
+      "N": 44259,
+      "Q": 7,
+      "S": 1837,
+      "V": 3221
+    },
+    "train": {
+      "F": 397,
+      "N": 35675,
+      "Q": 8,
+      "S": 636,
+      "V": 2869
+    },
+    "validation": {
+      "F": 16,
+      "N": 8556,
+      "Q": 0,
+      "S": 180,
+      "V": 721
+    }
+  },
+  "class_order": [
+    "N",
+    "S",
+    "V",
+    "F",
+    "Q"
+  ],
+  "dataset": "MIT-BIH Arrhythmia Database",
+  "dataset_version": "1.0.0",
+  "excluded_records": {
+    "102": "paced record",
+    "104": "paced record",
+    "107": "paced record",
+    "201": "same person as test record 202; excluded rather than split separately",
+    "217": "paced record"
+  },
+  "manifest_sha256": "7f6eef0943022a6cdd14369ce2b780570e544b610ef4c4402751177e26bfe5ce",
+  "mapping_config_sha256": "ab41e2982dd83f73906cf98ae6b89cea7addf9dd34ed8ef8d7a0605cb957e0c4",
+  "mapping_status": "research_lead_approved",
+  "raw_archive_sha256": "47b26926927c11bd9174154d367c811afc1b186f650f8a205931ca8c520f0a87",
+  "raw_sha256sums_file_sha256": "b61158a96d5f2ca80edfb354a9a66a6324836c390a84e1966dcee2b907d6be43",
+  "record_201_in_any_split": false,
+  "record_202_grouping_note": "202 is in test; 201 is excluded because it is the same person.",
+  "record_assignments": {
+    "100": "test",
+    "101": "train",
+    "103": "test",
+    "105": "test",
+    "106": "train",
+    "108": "train",
+    "109": "validation",
+    "111": "test",
+    "112": "train",
+    "113": "test",
+    "114": "train",
+    "115": "train",
+    "116": "train",
+    "117": "test",
+    "118": "train",
+    "119": "train",
+    "121": "test",
+    "122": "validation",
+    "123": "test",
+    "124": "train",
+    "200": "test",
+    "202": "test",
+    "203": "train",
+    "205": "train",
+    "207": "validation",
+    "208": "train",
+    "209": "train",
+    "210": "test",
+    "212": "test",
+    "213": "test",
+    "214": "test",
+    "215": "train",
+    "219": "test",
+    "220": "train",
+    "221": "test",
+    "222": "test",
+    "223": "validation",
+    "228": "test",
+    "230": "train",
+    "231": "test",
+    "232": "test",
+    "233": "test",
+    "234": "test"
+  },
+  "record_ids": {
+    "test": [
+      "100",
+      "103",
+      "105",
+      "111",
+      "113",
+      "117",
+      "121",
+      "123",
+      "200",
+      "202",
+      "210",
+      "212",
+      "213",
+      "214",
+      "219",
+      "221",
+      "222",
+      "228",
+      "231",
+      "232",
+      "233",
+      "234"
+    ],
+    "train": [
+      "101",
+      "106",
+      "108",
+      "112",
+      "114",
+      "115",
+      "116",
+      "118",
+      "119",
+      "124",
+      "203",
+      "205",
+      "208",
+      "209",
+      "215",
+      "220",
+      "230"
+    ],
+    "validation": [
+      "109",
+      "122",
+      "207",
+      "223"
+    ]
+  },
+  "schema_version": 1,
+  "split_details": {
+    "test": {
+      "array_shape": [
+        49692,
+        253
+      ],
+      "boundary_excluded_by_class": {
+        "F": 0,
+        "N": 19,
+        "Q": 0,
+        "S": 0,
+        "V": 1
+      },
+      "class_counts": {
+        "F": 388,
+        "N": 44240,
+        "Q": 7,
+        "S": 1837,
+        "V": 3220
+      },
+      "dtype": "float32",
+      "excluded_symbol_counts": {
+        "\"": 435,
+        "+": 557,
+        "x": 135,
+        "|": 65,
+        "~": 284
+      },
+      "record_ids": [
+        "100",
+        "103",
+        "105",
+        "111",
+        "113",
+        "117",
+        "121",
+        "123",
+        "200",
+        "202",
+        "210",
+        "212",
+        "213",
+        "214",
+        "219",
+        "221",
+        "222",
+        "228",
+        "231",
+        "232",
+        "233",
+        "234"
+      ],
+      "signal_quality_marker_count": 284,
+      "window_count": 49692
+    },
+    "train": {
+      "array_shape": [
+        39570,
+        253
+      ],
+      "boundary_excluded_by_class": {
+        "F": 1,
+        "N": 14,
+        "Q": 0,
+        "S": 0,
+        "V": 0
+      },
+      "class_counts": {
+        "F": 396,
+        "N": 35661,
+        "Q": 8,
+        "S": 636,
+        "V": 2869
+      },
+      "dtype": "float32",
+      "excluded_symbol_counts": {
+        "\"": 2,
+        "+": 527,
+        "x": 21,
+        "|": 62,
+        "~": 258
+      },
+      "record_ids": [
+        "101",
+        "106",
+        "108",
+        "112",
+        "114",
+        "115",
+        "116",
+        "118",
+        "119",
+        "124",
+        "203",
+        "205",
+        "208",
+        "209",
+        "215",
+        "220",
+        "230"
+      ],
+      "signal_quality_marker_count": 258,
+      "window_count": 39570
+    },
+    "validation": {
+      "array_shape": [
+        9469,
+        253
+      ],
+      "boundary_excluded_by_class": {
+        "F": 0,
+        "N": 4,
+        "Q": 0,
+        "S": 0,
+        "V": 0
+      },
+      "class_counts": {
+        "F": 16,
+        "N": 8552,
+        "Q": 0,
+        "S": 180,
+        "V": 721
+      },
+      "dtype": "float32",
+      "excluded_symbol_counts": {
+        "!": 472,
+        "+": 54,
+        "[": 6,
+        "]": 6,
+        "|": 4,
+        "~": 27
+      },
+      "record_ids": [
+        "109",
+        "122",
+        "207",
+        "223"
+      ],
+      "signal_quality_marker_count": 27,
+      "window_count": 9469
+    }
+  },
+  "split_policy": "fixed DS1/DS2 inter-patient records, supplied by research lead",
+  "split_selection_seed": null
+}

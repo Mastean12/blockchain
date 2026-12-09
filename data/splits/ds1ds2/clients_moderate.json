@@ -1,0 +1,111 @@
+{
+  "allocation_seed": 42,
+  "allocation_unit": "whole training record",
+  "client_count": 5,
+  "clients": [
+    {
+      "absent_classes": [],
+      "class_counts": {
+        "F": 372,
+        "N": 10483,
+        "Q": 4,
+        "S": 484,
+        "V": 1010
+      },
+      "client_id": "client_01",
+      "record_count": 5,
+      "record_ids": [
+        101,
+        118,
+        208,
+        209,
+        230
+      ],
+      "sample_count": 12353
+    },
+    {
+      "absent_classes": [
+        "Q"
+      ],
+      "class_counts": {
+        "F": 5,
+        "N": 5030,
+        "Q": 0,
+        "S": 125,
+        "V": 491
+      },
+      "client_id": "client_02",
+      "record_count": 3,
+      "record_ids": [
+        119,
+        124,
+        220
+      ],
+      "sample_count": 5651
+    },
+    {
+      "absent_classes": [
+        "Q"
+      ],
+      "class_counts": {
+        "F": 1,
+        "N": 4701,
+        "Q": 0,
+        "S": 3,
+        "V": 684
+      },
+      "client_id": "client_03",
+      "record_count": 2,
+      "record_ids": [
+        106,
+        215
+      ],
+      "sample_count": 5389
+    },
+    {
+      "absent_classes": [
+        "Q"
+      ],
+      "class_counts": {
+        "F": 15,
+        "N": 8878,
+        "Q": 0,
+        "S": 17,
+        "V": 114
+      },
+      "client_id": "client_04",
+      "record_count": 4,
+      "record_ids": [
+        112,
+        114,
+        115,
+        205
+      ],
+      "sample_count": 9024
+    },
+    {
+      "absent_classes": [],
+      "class_counts": {
+        "F": 3,
+        "N": 6569,
+        "Q": 4,
+        "S": 7,
+        "V": 570
+      },
+      "client_id": "client_05",
+      "record_count": 3,
+      "record_ids": [
+        108,
+        116,
+        203
+      ],
+      "sample_count": 7153
+    }
+  ],
+  "dirichlet_concentration": 0.5,
+  "family": "moderate",
+  "manifest_sha256": "25930ea722920e272677f748f518e81937030071688aa59084b1b1163cfff741",
+  "protocol": "ds1ds2",
+  "requested_seed": 42,
+  "schema_version": 1
+}

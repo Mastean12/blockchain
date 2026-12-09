@@ -1,0 +1,217 @@
+{
+  "class_order": [
+    "N",
+    "S",
+    "V",
+    "F",
+    "Q"
+  ],
+  "client_manifest_sha256": {
+    "iid_like": "30ae3fe30b342404b47b78d1470124466f809fbf33772a52cdf21300b908ded1",
+    "moderate": "25930ea722920e272677f748f518e81937030071688aa59084b1b1163cfff741",
+    "severe": "6f2c51b815c56f3fb3fda513d66ca541d4441b5be690623a800df3e0ca5f54ff"
+  },
+  "manifest_sha256": "3fc489d7327d1f6980a1911e75feaf25d7e86870de54cc78509b73067876f365",
+  "normalization": {
+    "fit_records": [
+      "101",
+      "106",
+      "108",
+      "112",
+      "114",
+      "115",
+      "116",
+      "118",
+      "119",
+      "124",
+      "203",
+      "205",
+      "208",
+      "209",
+      "215",
+      "220",
+      "230"
+    ],
+    "fit_split": "train only",
+    "mean": -0.38716529785308545,
+    "method": "global z-score",
+    "standard_deviation": 0.5156536134196593
+  },
+  "numpy_version": "2.5.5",
+  "preprocessing": {
+    "annotation_reference": ".atr",
+    "boundary_policy": "drop and count by class; no padding",
+    "filtering": "none",
+    "lead": "MLII",
+    "resampling": "none",
+    "sampling_frequency_hz": 360,
+    "window_offsets_samples_inclusive": [
+      -90,
+      162
+    ],
+    "window_size": 253
+  },
+  "processed_artifact_sha256": {
+    "test_record_ids.npy": "96708edff2a195104cc0365310fbc5d5464b4790a1ccc60a8f845bf3aae31425",
+    "test_sample_positions.npy": "e99eda546c3dacc8a70965c2cb92bca5492fa30170fb79150af9350b1a3a9a44",
+    "test_symbols.npy": "a11a98bf6c729bb45c4164da422c3d4f4d6a5517a92b469ec68206071cb46f5c",
+    "test_x.npy": "9f02b119b6de62d02f671ae74b695873546a3e447957781509ea6946e621498c",
+    "test_y.npy": "619b47db76a6bb733bee33d577347ffdaca70915bc6d67f9dbd0ff0574f366a6",
+    "train_record_ids.npy": "5c7afd6efbfe94ea3e9f6f0ecf4f2bee2559ee4374dda155a8fd5fc943c84d3f",
+    "train_sample_positions.npy": "d54be4e45be7f6f68db1dea436fa40c62fbec08d72540ab649ca97e06643f079",
+    "train_symbols.npy": "0720a91af0651df9054f9bef077b801fcb3bfc7a8695ea240da3448c149d1545",
+    "train_x.npy": "288244103ae7c7fc4fbab78ae668c17e6d70aaae1f2958cad9b154a9bb90c505",
+    "train_y.npy": "f195929ed78c49d70672a26ef82eca38067abec89a074d1b2da978566a861da3",
+    "validation_record_ids.npy": "c0795eb4126458c1a2a760222aa655043ac54d74775e43581936d39eb227e833",
+    "validation_sample_positions.npy": "9bdf7d899af9e350e2ae282e4e405c49c647c543ccacdc22492f89a0b0eb3d17",
+    "validation_symbols.npy": "c6a632819ef695e11c735347fb93f802b27a7108b76e3312e965073e0434204a",
+    "validation_x.npy": "8c40e9272436f60a9741e4d76c1b3604e4f5d9533da3f0260f62bfcfbddaf669",
+    "validation_y.npy": "c7a6d259dc6fcd43d5ab9aef5c233da68b68e5dffc52c4912252cf1ebbc4b244"
+  },
+  "python_version": "3.12.10",
+  "schema_version": 1,
+  "split_details": {
+    "test": {
+      "array_shape": [
+        49692,
+        253
+      ],
+      "boundary_excluded_by_class": {
+        "F": 0,
+        "N": 19,
+        "Q": 0,
+        "S": 0,
+        "V": 1
+      },
+      "class_counts": {
+        "F": 388,
+        "N": 44240,
+        "Q": 7,
+        "S": 1837,
+        "V": 3220
+      },
+      "dtype": "float32",
+      "excluded_symbol_counts": {
+        "\"": 435,
+        "+": 557,
+        "x": 135,
+        "|": 65,
+        "~": 284
+      },
+      "record_ids": [
+        "100",
+        "103",
+        "105",
+        "111",
+        "113",
+        "117",
+        "121",
+        "123",
+        "200",
+        "202",
+        "210",
+        "212",
+        "213",
+        "214",
+        "219",
+        "221",
+        "222",
+        "228",
+        "231",
+        "232",
+        "233",
+        "234"
+      ],
+      "signal_quality_marker_count": 284,
+      "window_count": 49692
+    },
+    "train": {
+      "array_shape": [
+        39570,
+        253
+      ],
+      "boundary_excluded_by_class": {
+        "F": 1,
+        "N": 14,
+        "Q": 0,
+        "S": 0,
+        "V": 0
+      },
+      "class_counts": {
+        "F": 396,
+        "N": 35661,
+        "Q": 8,
+        "S": 636,
+        "V": 2869
+      },
+      "dtype": "float32",
+      "excluded_symbol_counts": {
+        "\"": 2,
+        "+": 527,
+        "x": 21,
+        "|": 62,
+        "~": 258
+      },
+      "record_ids": [
+        "101",
+        "106",
+        "108",
+        "112",
+        "114",
+        "115",
+        "116",
+        "118",
+        "119",
+        "124",
+        "203",
+        "205",
+        "208",
+        "209",
+        "215",
+        "220",
+        "230"
+      ],
+      "signal_quality_marker_count": 258,
+      "window_count": 39570
+    },
+    "validation": {
+      "array_shape": [
+        9469,
+        253
+      ],
+      "boundary_excluded_by_class": {
+        "F": 0,
+        "N": 4,
+        "Q": 0,
+        "S": 0,
+        "V": 0
+      },
+      "class_counts": {
+        "F": 16,
+        "N": 8552,
+        "Q": 0,
+        "S": 180,
+        "V": 721
+      },
+      "dtype": "float32",
+      "excluded_symbol_counts": {
+        "!": 472,
+        "+": 54,
+        "[": 6,
+        "]": 6,
+        "|": 4,
+        "~": 27
+      },
+      "record_ids": [
+        "109",
+        "122",
+        "207",
+        "223"
+      ],
+      "signal_quality_marker_count": 27,
+      "window_count": 9469
+    }
+  },
+  "split_manifest_sha256": "7f6eef0943022a6cdd14369ce2b780570e544b610ef4c4402751177e26bfe5ce",
+  "wfdb_version": "4.3.1"
+}

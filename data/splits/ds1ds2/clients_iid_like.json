@@ -1,0 +1,110 @@
+{
+  "allocation_seed": 42,
+  "allocation_unit": "whole training record",
+  "client_count": 5,
+  "clients": [
+    {
+      "absent_classes": [],
+      "class_counts": {
+        "F": 385,
+        "N": 5894,
+        "Q": 2,
+        "S": 9,
+        "V": 1080
+      },
+      "client_id": "client_01",
+      "record_count": 3,
+      "record_ids": [
+        108,
+        205,
+        208
+      ],
+      "sample_count": 7370
+    },
+    {
+      "absent_classes": [],
+      "class_counts": {
+        "F": 5,
+        "N": 5892,
+        "Q": 4,
+        "S": 14,
+        "V": 931
+      },
+      "client_id": "client_02",
+      "record_count": 3,
+      "record_ids": [
+        114,
+        119,
+        203
+      ],
+      "sample_count": 6846
+    },
+    {
+      "absent_classes": [
+        "Q"
+      ],
+      "class_counts": {
+        "F": 1,
+        "N": 8350,
+        "Q": 0,
+        "S": 388,
+        "V": 165
+      },
+      "client_id": "client_03",
+      "record_count": 3,
+      "record_ids": [
+        112,
+        209,
+        215
+      ],
+      "sample_count": 8904
+    },
+    {
+      "absent_classes": [],
+      "class_counts": {
+        "F": 5,
+        "N": 7813,
+        "Q": 2,
+        "S": 130,
+        "V": 64
+      },
+      "client_id": "client_04",
+      "record_count": 4,
+      "record_ids": [
+        101,
+        118,
+        124,
+        230
+      ],
+      "sample_count": 8014
+    },
+    {
+      "absent_classes": [
+        "F",
+        "Q"
+      ],
+      "class_counts": {
+        "F": 0,
+        "N": 7712,
+        "Q": 0,
+        "S": 95,
+        "V": 629
+      },
+      "client_id": "client_05",
+      "record_count": 4,
+      "record_ids": [
+        106,
+        115,
+        116,
+        220
+      ],
+      "sample_count": 8436
+    }
+  ],
+  "dirichlet_concentration": null,
+  "family": "iid_like",
+  "manifest_sha256": "30ae3fe30b342404b47b78d1470124466f809fbf33772a52cdf21300b908ded1",
+  "protocol": "ds1ds2",
+  "requested_seed": 42,
+  "schema_version": 1
+}

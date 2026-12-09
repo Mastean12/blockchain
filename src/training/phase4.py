@@ -284,6 +284,7 @@ def fit_and_evaluate(
         "train_loss": None,
         "validation_loss": best_loss,
         "validation_macro_f1": best_score,
+        "validation_accuracy": best_metrics["accuracy"],
     }]
 
     for epoch in range(1, max_epochs + 1):
@@ -297,6 +298,7 @@ def fit_and_evaluate(
             "train_loss": train_loss,
             "validation_loss": validation_loss,
             "validation_macro_f1": validation_score,
+            "validation_accuracy": validation_metrics["accuracy"],
         })
         if validation_score > best_score:
             best_score = validation_score

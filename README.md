@@ -142,6 +142,10 @@ A clean virtual environment rebuilt from `requirements-lock.txt` reproduced the 
 
 ## Running this work
 
+The separately authorized DS1/DS2 rerun uses its own manifests, configs and logs; it does not
+modify the historical Phase 3 split or results. See [DS1/DS2 execution](docs/DS1DS2_EXECUTION.md)
+and the [DS1/DS2 split policy](docs/data_and_labels/DS1DS2_SPLIT_POLICY.md).
+
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt `

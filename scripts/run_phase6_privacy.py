@@ -16,7 +16,6 @@ from src.training.phase4_data import load_phase4_data
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 CONFIG_DIR = PROJECT_ROOT / "configs" / "privacy"
 
-APPROVED_CLIP_NORM = 3.44
 APPROVED_SIGMA = (0.5, 1.0, 2.0, 4.0)
 APPROVED_DELTA = 1e-5
 # Diagnostic frontier exploration authorised separately (D-2). These sigma values are NOT
@@ -54,8 +53,12 @@ def validate_privacy_config(config: dict) -> None:
 
     clip_norm = privacy.get("clip_norm")
     if clip_norm is not None:
-        if float(clip_norm) != APPROVED_CLIP_NORM:
-            raise ValueError(f"Approved clip norm is {APPROVED_CLIP_NORM}")
+        approval_config = yaml.safe_load(
+            (CONFIG_DIR / "phase6_p3a_he_dp_sigma1.0.yaml").read_text(encoding="utf-8")
+        )
+        approved_clip_norm = float(approval_config["privacy"]["approval"]["decisions"]["clip_norm"])
+        if float(clip_norm) != approved_clip_norm:
+            raise ValueError(f"Approved clip norm is {approved_clip_norm}")
     sigma = privacy.get("noise_multiplier")
     diagnostic = bool(config.get("diagnostic", False))
     if sigma is not None:
